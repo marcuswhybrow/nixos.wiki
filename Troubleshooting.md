@@ -2,7 +2,7 @@ Solutions to pain-points in nix:
 
 ## Flake Dev Shell Won't Parse
 
-I use [https://direnv.net/](direnv) with [https://github.com/nix-community/nix-direnv](nix-direnv) to drop into project flake devshells automatically. Occasionally a devshell's nix store derivation fails to parse (I don't know why). To fit it run
+I use [direnv](https://direnv.net/) with [nix-direnv](https://github.com/nix-community/nix-direnv) to drop into project flake devshells automatically. Occasionally a devshell's nix store derivation fails to parse (I don't know why). To fit it run
 
 ```shell
 nix-store --verify --check-contents --repair
