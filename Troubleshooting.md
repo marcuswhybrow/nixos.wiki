@@ -31,6 +31,6 @@ error: syntax error, unexpected end of file
 Just deleting the nix store package seems to allow it to sought itself out.
 
 ```shell
-sudo nix store delete /nix/store/hash-package.drv --ignore-liveness
+sudo nix store delete /nix/store/hwygpxzivxhzsldn0k09i4gdimv1c4xf-source --ignore-liveness
 direnv reload
 ```
