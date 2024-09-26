@@ -10,3 +10,27 @@ direnv reload
 ```
 
 There's a flake sub-command that worked for me too, but I forgot what it was.
+
+## Flake.nix Unexpected End of File
+
+Sometime I'll come back to a nix flake project and when direnv tries to load the devshell the entire flake (in the nix store) is empty somehow? The error looks like this:
+
+```
+❯ cd ray-peat-rodeo-nimrod/
+direnv: loading ~/Repos/ray-peat-rodeo-nimrod/.envrc
+direnv: using flake
+warning: Git tree '/home/marcus/Repos/ray-peat-rodeo-nimrod' is dirty
+error: syntax error, unexpected end of file
+
+       at /nix/store/hwygpxzivxhzsldn0k09i4gdimv1c4xf-source/flake.nix:1:1:
+
+            1|
+             | ^
+```
+
+Just deleting the nix store package seems to allow it to sought itself out.
+
+```shell
+sudo nix store delete /nix/store/hash-package.drv --ignore-liveness
+direnv reload
+```
