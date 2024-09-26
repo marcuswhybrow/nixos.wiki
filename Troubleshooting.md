@@ -13,7 +13,7 @@ There's a flake sub-command that worked for me too, but I forgot what it was.
 
 ## Flake.nix Unexpected End of File
 
-Sometime I'll come back to a nix flake project and when direnv tries to load the devshell the entire flake (in the nix store) is empty somehow? The error looks like this:
+Sometimes I'll come back to a nix flake project and when direnv tries to load the devshell the entire flake (in the nix store) is empty somehow? The error looks like this:
 
 ```
 ❯ cd ray-peat-rodeo-nimrod/
