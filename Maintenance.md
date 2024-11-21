@@ -14,3 +14,16 @@ Unlink any superfluous generation using, say, `sudo unlink /var/nix/profiles/sys
 
 Run `sudo nix store gc --verbose` again to remove any newly inactive packages from `/nix/store`.
 
+### Shrinking WSL Disks
+
+If your NixOS is hosted inside of WSL (Windows Subsystem for Linux) then Windows will receive no space savings despite NixOS now showing free disk space. WSL cannot automatically shrink virtual disks, it can only automatically grow them. To reclaim the free space manually, do the following in the Windows Command Prompt.
+
+```cmd
+wsl --shutdown
+diskpart
+select vdisk file="C:\Users\marcus\NixOS\ext4.vhdx"
+attach vdisk readonly
+compact vdisk
+detach vdisk
+exit
+```
