@@ -10,7 +10,7 @@ Packages are considered active if they are part of a package linked in `/var/nix
 
 List extant generations using `ls -tl /var/nix/profiles`.
 
-Unlink any superfluous generation using, say, `unlink /var/nix/profiles/system-3-link`.
+Unlink any superfluous generation using, say, `sudo unlink /var/nix/profiles/system-3-link`.
 
 Run `sudo nix store gc --verbose` again to remove any newly inactive packages from `/nix/store`.
 
