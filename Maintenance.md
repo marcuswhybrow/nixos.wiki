@@ -34,6 +34,9 @@ If using [nix-direnv](https://github.com/nix-community/nix-direnv) each project 
 ```
 cd ~/Repos/SOME_PROJECT
 unlink result
+
+# Or find all the symlinks called "result" and unlink them
+find ~/Repos -type l -name "result" -exec unlink {} \;
 ```
 
 Any time you ran `nix build ~/Repos/SOME_PROJECT` it created a `result` symlinking into the nix store, which is a gcroot. Unlink it to allow GC.
