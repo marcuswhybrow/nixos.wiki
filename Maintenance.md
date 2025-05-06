@@ -52,6 +52,14 @@ nix-du -s=500MB | dot -Tsvg > store.svg
 feh store.svg
 ```
 
+## Disk Size Checking
+
+```
+nix run nixpkgs/nixos-unstable#dust -- / --limit-filesystem
+```
+
+Dust us useful visualiser of where the large files are on the filesystem.
+
 ### Shrinking WSL Disks
 
 If your NixOS is hosted inside of WSL (Windows Subsystem for Linux) then it should be set to "sparse" mode to automatically shrink and grow the virtual disk using `wsl --manage NixOS -s true`. Sometime sparse mode doesn't shrink down to the correct size. To manually shrink it down, convert out of sparse mode, manually compact the virtual disk, then convert back to sparce mode:
