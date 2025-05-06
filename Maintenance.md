@@ -10,6 +10,7 @@ Will remove (garbage collect) all unused Nix packages in `/nix/store`.
 
 ```shell
 sudo nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 14d
+nix profile wipe-history # delete's current user's profile history
 ```
 
 Packages are considered active if they are part of a package linked in `/var/nix/profiles`. Each link constitutes a "generation" of the system which may be ran, and all packages required by a generation are considered active, and not deleted by Nix Store garbage collection.
@@ -27,6 +28,15 @@ rm -rf ~/Repos/.direnv
 ```
 
 If using [nix-direnv](https://github.com/nix-community/nix-direnv) each project env becomes a gcroot that never goes inactive. Delete the `.direnv` directory to remove it as a gcroot.
+
+## Trash `nix build` results
+
+```
+cd ~/Repos/SOME_PROJECT
+unlink result
+```
+
+Any time you ran `nix build ~/Repos/SOME_PROJECT` it created a `result` symlinking into the nix store, which is a gcroot. Unlink it to allow GC.
 
 ## Visualise the Remainder
 
