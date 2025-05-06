@@ -61,7 +61,7 @@ wsl --shutdown
 wsl --manage NixOS -s false
 
 diskpart
-select vdisk file="C:\Users\marcus\NixOS\ext4.vhdx"
+select vdisk file="C:\Users\marcu\NixOS\ext4.vhdx"
 attach vdisk readonly
 compact vdisk
 detach vdisk
