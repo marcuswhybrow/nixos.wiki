@@ -54,16 +54,18 @@ feh store.svg
 
 ### Shrinking WSL Disks
 
-If your NixOS is hosted inside of WSL (Windows Subsystem for Linux) then Windows will receive no space savings despite NixOS now showing free disk space. WSL cannot automatically shrink virtual disks, it can only automatically grow them. To reclaim the free space manually, do the following in the Windows Command Prompt.
-
-
+If your NixOS is hosted inside of WSL (Windows Subsystem for Linux) then it should be set to "sparse" mode to automatically shrink and grow the virtual disk using `wsl --manage NixOS -s true`. Sometime sparse mode doesn't shrink down to the correct size. To manually shrink it down, convert out of sparse mode, manually compact the virtual disk, then convert back to sparce mode:
 
 ```cmd
 wsl --shutdown
+wsl --manage NixOS -s false
+
 diskpart
 select vdisk file="C:\Users\marcus\NixOS\ext4.vhdx"
 attach vdisk readonly
 compact vdisk
 detach vdisk
 exit
+
+wsl --manage NixOS -s true
 ```
