@@ -28,9 +28,21 @@ rm -rf ~/Repos/.direnv
 
 If using [nix-direnv](https://github.com/nix-community/nix-direnv) each project env becomes a gcroot that never goes inactive. Delete the `.direnv` directory to remove it as a gcroot.
 
+## Visualise the Remainder
+
+```
+nix profile install nixpkgs#nix-du
+nix profile install nixpkgs#graphviz
+nix profile install nixpkgs#feh
+nix-du -s=500MB | dot -Tsvg > store.svg
+feh store.svg
+```
+
 ### Shrinking WSL Disks
 
 If your NixOS is hosted inside of WSL (Windows Subsystem for Linux) then Windows will receive no space savings despite NixOS now showing free disk space. WSL cannot automatically shrink virtual disks, it can only automatically grow them. To reclaim the free space manually, do the following in the Windows Command Prompt.
+
+
 
 ```cmd
 wsl --shutdown
