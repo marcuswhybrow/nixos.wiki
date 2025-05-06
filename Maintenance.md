@@ -6,6 +6,12 @@ sudo nix store gc --verbose
 
 Will remove (garbage collect) all unused Nix packages in `/nix/store`.
 
+## Trash old Generations
+
+```shell
+sudo nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 14d
+```
+
 Packages are considered active if they are part of a package linked in `/var/nix/profiles`. Each link constitutes a "generation" of the system which may be ran, and all packages required by a generation are considered active, and not deleted by Nix Store garbage collection.
 
 List extant generations using `ls -tl /var/nix/profiles`.
